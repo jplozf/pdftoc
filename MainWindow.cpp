@@ -344,7 +344,7 @@ int MainWindow::GetAllBookmarks(QFile *fDump)
         }
     }
     // Write temporary dump file without bookmarks
-    QFile file = this->appDir.filePath(DUMP_NO_BOOKMARK);
+    QFile file(this->appDir.filePath(DUMP_NO_BOOKMARK));
     if (file.open(QFile::WriteOnly | QFile::Text)) {
         QTextStream stream(&file);
         stream << newText;
@@ -410,7 +410,7 @@ void MainWindow::UpdateDumpFile()
     QFile::remove(this->appDir.filePath(DUMP_TEMP_FILE));
     // Get a clean Dump Temp File
     QFile::copy(this->appDir.filePath(DUMP_NO_BOOKMARK), this->appDir.filePath(DUMP_TEMP_FILE));
-    QFile file = this->appDir.filePath(DUMP_TEMP_FILE);
+    QFile file(this->appDir.filePath(DUMP_TEMP_FILE));
     if (file.open(QIODevice::Append | QIODevice::Text)) {
         QTextStream dumpText(&file);
         QTreeWidgetItemIterator it(ui->treeWidget);
@@ -438,7 +438,7 @@ void MainWindow::UpdateTitle()
 {
     QString s = "";
     bool found = false;
-    QFile file = this->appDir.filePath(DUMP_TEMP_FILE);
+    QFile file(this->appDir.filePath(DUMP_TEMP_FILE));
     if (file.open(QIODevice::ReadWrite | QIODevice::Text)) {
         QTextStream dumpText(&file);
         while (!dumpText.atEnd()) {
